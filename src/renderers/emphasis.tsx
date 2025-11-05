@@ -12,7 +12,7 @@ export const EmphasisRenderer = ({
   const { PhrasingContentRenderer } = renderers;
 
   return (
-    <Text style={styles.emphasis}>
+    <Text style={styles.emphasis} allowFontScaling={false}>
       {node.children.map((child, idx) => (
         <PhrasingContentRenderer
           node={child}

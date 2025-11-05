@@ -10,7 +10,7 @@ export const HeadingRenderer = ({ node }: RendererArgs<Heading>): ReactNode => {
   const { PhrasingContentRenderer } = renderers;
 
   return (
-    <Text style={styles.heading?.(node.depth)}>
+    <Text style={styles.heading?.(node.depth)} allowFontScaling={false}>
       {node.children.map((child, idx) => (
         <PhrasingContentRenderer
           node={child}

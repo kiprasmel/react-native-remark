@@ -48,9 +48,13 @@ export const ListItemRenderer = ({
     <View style={{ flexDirection: "row" }}>
       <View style={{ marginRight: 5 }}>
         {list?.ordered ? (
-          <Text style={markerStyle}>{itemNumber}.</Text>
+          <Text style={markerStyle} allowFontScaling={false}>
+            {itemNumber}.
+          </Text>
         ) : (
-          <Text style={markerStyle}>•</Text>
+          <Text style={markerStyle} allowFontScaling={false}>
+            •
+          </Text>
         )}
       </View>
       <View style={styles.listItem}>

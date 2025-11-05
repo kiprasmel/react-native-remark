@@ -12,7 +12,7 @@ export const ParagraphRenderer = ({
   const { PhrasingContentRenderer } = renderers;
 
   return (
-    <Text style={styles.paragraph}>
+    <Text style={styles.paragraph} allowFontScaling={false}>
       {node.children.map((child, idx) => (
         <PhrasingContentRenderer
           node={child}

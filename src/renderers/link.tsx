@@ -22,6 +22,7 @@ export const LinkReferenceRenderer = ({
     <Text
       style={styles.linkReference}
       onPress={onLinkPress ? onPress : undefined}
+      allowFontScaling={false}
     >
       {node.children.map((child, index) => (
         <PhrasingContentRenderer
@@ -47,7 +48,11 @@ export const LinkRenderer = ({ node }: RendererArgs<Link>): ReactNode => {
   }, [url, onLinkPress]);
 
   return (
-    <Text style={styles.link} onPress={onLinkPress ? onPress : undefined}>
+    <Text
+      style={styles.link}
+      onPress={onLinkPress ? onPress : undefined}
+      allowFontScaling={false}
+    >
       {node.children.map((child, index) => (
         <PhrasingContentRenderer
           node={child}

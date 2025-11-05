@@ -198,7 +198,9 @@ export const TableCellRenderer = ({
           justifyContent: "center",
         }}
       >
-        <Text style={style}>{content}</Text>
+        <Text style={style} allowFontScaling={false}>
+          {content}
+        </Text>
       </View>
       <Text
         style={[
@@ -211,6 +213,7 @@ export const TableCellRenderer = ({
         ]}
         onLayout={onTextLayout}
         numberOfLines={1}
+        allowFontScaling={false}
       >
         {content}
       </Text>

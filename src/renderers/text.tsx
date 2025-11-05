@@ -10,5 +10,9 @@ export const TextRenderer = ({ node }: RendererArgs<MdText>): ReactNode => {
 
   const value = (node.value || "").replace(/\n/g, " ");
   if (!value) return null;
-  return <Text style={styles.text}>{value}</Text>;
+  return (
+    <Text style={styles.text} allowFontScaling={false}>
+      {value}
+    </Text>
+  );
 };

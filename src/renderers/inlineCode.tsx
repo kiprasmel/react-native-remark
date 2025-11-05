@@ -10,5 +10,9 @@ export const InlineCodeRenderer = ({
 }: RendererArgs<InlineCode>): ReactNode => {
   const { styles } = useMarkdownContext();
 
-  return <Text style={styles.inlineCode}>{node.value}</Text>;
+  return (
+    <Text style={styles.inlineCode} allowFontScaling={false}>
+      {node.value}
+    </Text>
+  );
 };

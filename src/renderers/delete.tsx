@@ -10,7 +10,7 @@ export const DeleteRenderer = ({ node }: RendererArgs<Delete>): ReactNode => {
   const { PhrasingContentRenderer } = renderers;
 
   return (
-    <Text style={styles.delete}>
+    <Text style={styles.delete} allowFontScaling={false}>
       {node.children.map((child, idx) => (
         <PhrasingContentRenderer
           node={child}

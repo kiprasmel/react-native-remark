@@ -20,7 +20,9 @@ export const FootnoteDefinitionRenderer = ({
   return (
     <View style={{ flexDirection: "row" }}>
       <View>
-        <Text style={mergedStyles}>[{node.identifier}]: </Text>
+        <Text style={mergedStyles} allowFontScaling={false}>
+          [{node.identifier}]:{" "}
+        </Text>
       </View>
       <View style={{ flex: 1 }}>
         {node.children.map((child, idx) => (

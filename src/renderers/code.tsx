@@ -53,7 +53,7 @@ type NativeRendererProps = {
 
 const TextRenderer = ({ node }: NativeRendererProps) => {
   const value = (node.value?.toString() || "").replace(/\n/g, " ");
-  return <Text>{value}</Text>;
+  return <Text allowFontScaling={false}>{value}</Text>;
 };
 
 const ElementRenderer = ({ node }: NativeRendererProps) => {
@@ -69,7 +69,11 @@ const ElementRenderer = ({ node }: NativeRendererProps) => {
   const child = children?.map((child, idx) => {
     return <NativeRenderer key={idx} node={child} />;
   });
-  return <Text style={style}>{child}</Text>;
+  return (
+    <Text style={style} allowFontScaling={false}>
+      {child}
+    </Text>
+  );
 };
 
 const NativeRenderer = ({ node }: NativeRendererProps) => {
@@ -151,7 +155,12 @@ export const CodeRenderer = ({ node }: RendererArgs<Code>): ReactNode => {
           padding: 10,
         }}
       >
-        <Text style={styles.codeBlock?.headerTextStyle}>{node.lang}</Text>
+        <Text
+          style={styles.codeBlock?.headerTextStyle}
+          allowFontScaling={false}
+        >
+          {node.lang}
+        </Text>
         <TouchableOpacity
           onPress={() => {
             onCodeCopy?.(node.value);
@@ -177,7 +186,10 @@ export const CodeRenderer = ({ node }: RendererArgs<Code>): ReactNode => {
                 color={styles.codeBlock?.headerTextStyle?.color}
               />
             )}
-            <Text style={styles.codeBlock?.headerTextStyle}>
+            <Text
+              style={styles.codeBlock?.headerTextStyle}
+              allowFontScaling={false}
+            >
               {copied ? "Copied" : "Copy"}
             </Text>
           </View>

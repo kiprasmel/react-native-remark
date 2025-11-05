@@ -16,7 +16,7 @@ export const HeadingRenderer = ({ node }: RendererArgs<Heading>): ReactNode => {
         borderColor: styles.borderColor,
       }}
     >
-      <Text style={styles.heading?.(node.depth)}>
+      <Text style={styles.heading?.(node.depth)} allowFontScaling={false}>
         {node.children.map((child, idx) => (
           <PhrasingContentRenderer
             node={child}

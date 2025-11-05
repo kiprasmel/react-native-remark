@@ -9,5 +9,9 @@ export const FootnoteReferenceRenderer = ({
   node,
 }: RendererArgs<FootnoteReference>): ReactNode => {
   const { styles } = useMarkdownContext();
-  return <Text style={styles.footnoteReference}>[{node.identifier}]</Text>;
+  return (
+    <Text style={styles.footnoteReference} allowFontScaling={false}>
+      [{node.identifier}]
+    </Text>
+  );
 };
